@@ -1,4 +1,5 @@
-import { readInput } from "../utils"
+import { readInput } from "../utils";
+
 const PATH_FILE: string = "input.txt";
 
 
