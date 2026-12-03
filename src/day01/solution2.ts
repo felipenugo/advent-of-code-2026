@@ -30,5 +30,5 @@ const numberOfStars = solutionLabel.length + solution.toString().length
 const solutionDecoration = '*'.repeat(numberOfStars)
 
 console.log(solutionDecoration)
-console.log("SOLUTION: " + solution)
+console.log(solutionLabel + solution)
 console.log(solutionDecoration)
