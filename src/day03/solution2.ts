@@ -13,8 +13,6 @@ const ROWS = rawInput.trim().split('\n').length
 const CORNER = '#'
 
 const matrixInput: string[] = rawInput.trim().split('\n')
-const numberOfRows: number = matrixInput.length;
-const numberOfCols: number = matrixInput.at(0)?.length ?? 0;
 const matrix: string[][] = rawInput.trim().split('\n').map((item) => item.trim().split(''))
 
 const inMatrixRange = (p: Point): boolean =>
@@ -33,11 +31,20 @@ export const getSquares = (rowIndex: number, colIndex: number) => {
             const rightUpPoint: Point = new Point(i, j);
             const element = getMatrixElement(rightUpPoint)
             if (element === CORNER) {
-                const nomrPerpDir: Point = leftUpPoint.vectorTo(rightUpPoint).rotate90().normalize()
-                const edgeSize: number = leftUpPoint.distanceTo(rightUpPoint);
+                const perpDirection = leftUpPoint.perpDir(rightUpPoint)
 
-                const leftBottomPoint: Point = leftUpPoint.subtract(nomrPerpDir.multNumber(edgeSize));
-                const rightBottomPoint: Point = rightUpPoint.subtract(nomrPerpDir.multNumber(edgeSize));
+                const leftBottomPoint: Point = leftUpPoint.sum(perpDirection);
+                const rightBottomPoint: Point = rightUpPoint.sum(perpDirection);
+
+                if (rowIndex === 0 && colIndex === 0 && i === 0) {
+
+                    console.log("perpdirection: ");
+                    perpDirection.print();
+                    console.log("left down: ")
+                    leftBottomPoint.print();
+                    console.log("right down: ");
+                    rightBottomPoint.print();
+                }
 
                 if (inMatrixRange(leftBottomPoint) && inMatrixRange(rightBottomPoint) && getMatrixElement(leftBottomPoint) === CORNER && getMatrixElement(rightBottomPoint) === CORNER) {
                     numberOfSquares++;

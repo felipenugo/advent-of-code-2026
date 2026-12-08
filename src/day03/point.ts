@@ -23,8 +23,8 @@ export class Point {
         Math.sqrt(Math.pow(this.x, 2) + Math.pow(this.y, 2));
 
     public rotate90 = (): Point => {
-        const x: number = this.y;
-        const y: number = -this.x;
+        const x: number = -this.y;
+        const y: number = this.x;
         return new Point(x, y);
     };
 
@@ -35,6 +35,8 @@ export class Point {
     public multNumber = (n: number): Point => new Point(this.x * n, this.y * n);
 
     public normalize = (): Point => this.divideNumber(this.modul());
+
+    public perpDir = (p: Point): Point => this.vectorTo(p).rotate90();
 
     public print = (): void =>
         console.log("{x: ", this.x, ", y: ", this.y, "}\n");
